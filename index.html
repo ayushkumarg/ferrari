@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FERRARI — Prototipo // Sculpted by Air</title>
+  <meta name="description" content="A scroll-driven 3D automotive experience: aerodynamics, powertrain, carbon and cockpit." />
+  <meta name="theme-color" content="#0a0908" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800;900&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+  <link rel="preload" as="image" href="./assets/frames/f_001.webp" />
+  <link rel="stylesheet" href="./styles/main.css" />
+
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://unpkg.com/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body class="is-loading" data-mode="race" data-livery="rosso">
+
+  <!-- Cursor -->
+  <div class="cursor" aria-hidden="true">
+    <div class="cursor-dot"></div>
+    <div class="cursor-ring"><span class="cursor-label"></span></div>
+  </div>
+
+  <!-- Preloader -->
+  <div id="preloader" class="preloader" aria-live="polite">
+    <div class="preloader-top">
+      <span class="mono">MARANELLO · EST. 1947</span>
+      <span class="mono" id="preloader-status">Loading frames</span>
+    </div>
+    <div class="preloader-count"><span id="preloader-percent">0</span><sup>%</sup></div>
+    <div class="preloader-line"><i id="preloader-bar"></i></div>
+  </div>
+
+  <!-- Header -->
+  <header class="site-header" id="site-header">
+    <a href="#top" class="brand" data-scroll-to="#top" data-cursor="Top">
+      <span class="brand-flag" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span class="brand-word">FERRARI</span>
+      <span class="brand-sub">Prototipo</span>
+    </a>
+
+    <nav class="site-nav" aria-label="Primary">
+      <a href="#hero" data-chapter-jump="0.00" class="is-active">Prologue</a>
+      <a href="#hero" data-chapter-jump="0.25">Aero</a>
+      <a href="#hero" data-chapter-jump="0.44">Power</a>
+      <a href="#hero" data-chapter-jump="0.80">Cockpit</a>
+      <a href="#lab" data-scroll-to="#lab">3D Lab</a>
+      <a href="#specs" data-scroll-to="#specs">Specs</a>
+    </nav>
+
+    <div class="header-actions">
+      <button id="toggle-playback" class="chip" type="button" data-cursor="Mode">
+        <span class="chip-dot"></span><span id="playback-label">Scroll</span>
+      </button>
+      <button id="toggle-audio" class="chip" type="button" aria-pressed="false" data-cursor="Sound">
+        <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span>Sound</span>
+      </button>
+    </div>
+  </header>
+
+  <canvas id="webgl-overlay" aria-hidden="true"></canvas>
+
+  <main id="top">
+    <!-- =========================================================
+         HERO — pinned scroll-scrubbed frame sequence
+         ========================================================= -->
+    <section id="hero" class="hero">
+      <div class="hero-pin">
+        <canvas id="sequence" class="sequence" aria-label="Ferrari promotional film, controlled by scrolling"></canvas>
+        <div class="hero-shade" aria-hidden="true"></div>
+        <div class="hero-grain" aria-hidden="true"></div>
+
+        <!-- Chapter 01 -->
+        <article class="chapter chapter--hero" data-start="0" data-end="0.17">
+          <p class="eyebrow"><span class="eyebrow-num">01</span> Real-time 3D configurator</p>
+          <h1 class="display">
+            <span class="line"><span>Sculpted</span></span>
+            <span class="line"><em class="serif">by</em> <span class="accent-text">air.</span></span>
+          </h1>
+          <p class="lede">Scroll to command time. Every millimetre of carbon fibre, every vortex generator and every active surface answers to your hand.</p>
+          <div class="scroll-hint"><span class="scroll-hint-bar"><i></i></span><span class="mono">Scroll to drive</span></div>
+        </article>
+
+        <!-- Chapter 02 -->
+        <article class="chapter chapter--left" data-start="0.17" data-end="0.35">
+          <p class="eyebrow"><span class="eyebrow-num">02</span> Active aerodynamics</p>
+          <h2 class="display display--md">850 kg of <em class="serif accent-text">downforce</em></h2>
+          <p class="lede">An S-Duct nose and an active tri-plane rear wing re-trim their angle of attack in 18 milliseconds, pressing the chassis into the tarmac.</p>
+          <dl class="stats">
+            <div><dt>Drag coeff.</dt><dd>0.31<small>Cd</small></dd></div>
+            <div><dt>Actuation</dt><dd>18<small>ms</small></dd></div>
+            <div><dt>Corner grip</dt><dd>+42<small>%</small></dd></div>
+          </dl>
+        </article>
+
+        <!-- Chapter 03 -->
+        <article class="chapter chapter--right" data-start="0.35" data-end="0.55">
+          <p class="eyebrow"><span class="eyebrow-num">03</span> Hybrid architecture</p>
+          <h2 class="display display--md">1,200 CV <em class="serif accent-text">symphony</em></h2>
+          <p class="lede">A 9,500 rpm twin-turbo heart paired with tri-motor axial-flux torque vectoring. Thrust without a breath of lag.</p>
+          <dl class="stats">
+            <div><dt>0–100 km/h</dt><dd>2.15<small>s</small></dd></div>
+            <div><dt>V-max</dt><dd>350<small>+</small></dd></div>
+            <div><dt>Redline</dt><dd>9.5<small>k</small></dd></div>
+          </dl>
+        </article>
+
+        <!-- Chapter 04 -->
+        <article class="chapter chapter--left" data-start="0.55" data-end="0.72">
+          <p class="eyebrow"><span class="eyebrow-num">04</span> Carbon monocoque</p>
+          <h2 class="display display--md">Forged in the <em class="serif accent-text">autoclave</em></h2>
+          <p class="lede">An asymmetric pre-preg carbon tub built to Formula 1 tolerances — 38% lighter, with 50% more torsional rigidity.</p>
+          <dl class="stats">
+            <div><dt>Dry weight</dt><dd>1,525<small>kg</small></dd></div>
+            <div><dt>Weight / power</dt><dd>1.27<small>kg/cv</small></dd></div>
+          </dl>
+        </article>
+
+        <!-- Chapter 05 -->
+        <article class="chapter chapter--right" data-start="0.72" data-end="0.88">
+          <p class="eyebrow"><span class="eyebrow-num">05</span> Human–machine interface</p>
+          <h2 class="display display--md">Eyes on <em class="serif accent-text">the apex</em></h2>
+          <p class="lede">Turn the Manettino to change the atmosphere of the whole experience.</p>
+          <div class="manettino" role="radiogroup" aria-label="Manettino drive mode">
+            <button class="manettino-btn" data-set-mode="wet" type="button" role="radio" aria-checked="false">Wet</button>
+            <button class="manettino-btn" data-set-mode="sport" type="button" role="radio" aria-checked="false">Sport</button>
+            <button class="manettino-btn is-selected" data-set-mode="race" type="button" role="radio" aria-checked="true">Race</button>
+            <button class="manettino-btn" data-set-mode="qualify" type="button" role="radio" aria-checked="false">Qualify</button>
+            <span class="manettino-thumb" aria-hidden="true"></span>
+          </div>
+        </article>
+
+        <!-- Chapter 06 -->
+        <article class="chapter chapter--center" data-start="0.88" data-end="1.01">
+          <p class="eyebrow"><span class="eyebrow-num">06</span> Atelier Maranello</p>
+          <h2 class="display display--md">A <em class="serif accent-text">bespoke</em> finish</h2>
+          <p class="lede">Grade the film in a classic livery, then continue into the wind tunnel.</p>
+          <div class="liveries" role="radiogroup" aria-label="Livery">
+            <button class="livery is-selected" data-livery="rosso" style="--sw:#c8102e" type="button"><i></i><span>Rosso Corsa</span></button>
+            <button class="livery" data-livery="giallo" style="--sw:#f4c300" type="button"><i></i><span>Giallo Modena</span></button>
+            <button class="livery" data-livery="nero" style="--sw:#24262b" type="button"><i></i><span>Nero Daytona</span></button>
+            <button class="livery" data-livery="blu" style="--sw:#1f4fb4" type="button"><i></i><span>Blu Tour de France</span></button>
+            <button class="livery" data-livery="verde" style="--sw:#145c3c" type="button"><i></i><span>Verde British</span></button>
+          </div>
+        </article>
+
+        <!-- Chapter index + progress -->
+        <div class="hero-hud">
+          <ol class="chapter-index" aria-label="Chapters">
+            <li><button type="button" data-chapter-jump="0.00"><span>01</span>Prologue</button></li>
+            <li><button type="button" data-chapter-jump="0.25"><span>02</span>Aero</button></li>
+            <li><button type="button" data-chapter-jump="0.44"><span>03</span>Power</button></li>
+            <li><button type="button" data-chapter-jump="0.63"><span>04</span>Carbon</button></li>
+            <li><button type="button" data-chapter-jump="0.80"><span>05</span>Cockpit</button></li>
+            <li><button type="button" data-chapter-jump="0.94"><span>06</span>Atelier</button></li>
+          </ol>
+          <div class="hero-meter">
+            <span class="mono" id="hud-timecode">00:00.00</span>
+            <div class="meter-track"><i id="scrubber-fill"></i></div>
+            <span class="mono" id="mode-indicator">Race</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         MARQUEE
+         ========================================================= -->
+    <section class="marquee" aria-hidden="true">
+      <div class="marquee-track" id="marquee-track">
+        <span>1,200 CV</span><i>✦</i><span class="serif">2.15 seconds</span><i>✦</i><span>350 km/h</span><i>✦</i><span class="serif">Fiorano 1:15</span><i>✦</i>
+        <span>1,200 CV</span><i>✦</i><span class="serif">2.15 seconds</span><i>✦</i><span>350 km/h</span><i>✦</i><span class="serif">Fiorano 1:15</span><i>✦</i>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         3D LAB
+         ========================================================= -->
+    <section id="lab" class="lab">
+      <div class="section-head reveal">
+        <p class="eyebrow"><span class="eyebrow-num">07</span> Computational fluid dynamics</p>
+        <h2 class="display display--lg">The wind <em class="serif accent-text">tunnel</em></h2>
+        <p class="lede">A live procedural assembly of the carbon-ceramic brakes and the active rear wing. Drag to orbit, scroll inside to zoom.</p>
+      </div>
+
+      <div class="lab-stage reveal">
+        <canvas id="webgl-lab"></canvas>
+        <div class="lab-tag"><span class="live-dot"></span><span class="mono">Live WebGL · drag to orbit</span></div>
+
+        <aside class="lab-panel">
+          <div class="lab-readout">
+            <span class="mono accent-text" id="hotspot-tag">CCM-R carbon-ceramic</span>
+            <h3 id="hotspot-title">420 mm venturi brake rotor</h3>
+            <p id="hotspot-desc">Aerospace-grade silicon-carbide disc with a 6-piston monobloc caliper, shedding 1,100 °C under repeated threshold braking.</p>
+          </div>
+
+          <div class="lab-group">
+            <span class="mono label">Assembly</span>
+            <div class="seg" role="tablist">
+              <button class="seg-btn is-active" data-lab-view="rotor" type="button">Brake rotor</button>
+              <button class="seg-btn" data-lab-view="wing" type="button">Aero wing</button>
+              <button class="seg-btn" data-lab-view="split" type="button">Both</button>
+            </div>
+          </div>
+
+          <div class="lab-group">
+            <span class="mono label">Overlay</span>
+            <div class="toggles">
+              <button class="toggle is-on" id="toggle-cfd" type="button" aria-pressed="true"><i></i>CFD airflow</button>
+              <button class="toggle" id="toggle-wireframe" type="button" aria-pressed="false"><i></i>Wireframe</button>
+            </div>
+          </div>
+
+          <dl class="lab-metrics">
+            <div><dt>Rotor core</dt><dd id="lab-temp">640 °C</dd></div>
+            <div><dt>Tunnel</dt><dd id="lab-pressure">320 km/h</dd></div>
+            <div><dt>Axial load</dt><dd id="lab-load">8.4 kN</dd></div>
+          </dl>
+        </aside>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SPECS — light editorial section
+         ========================================================= -->
+    <section id="specs" class="specs">
+      <div class="section-head section-head--split reveal">
+        <div>
+          <p class="eyebrow"><span class="eyebrow-num">08</span> Technical dossier</p>
+          <h2 class="display display--lg">Engineered <em class="serif">without</em> compromise</h2>
+        </div>
+        <p class="lede">Homologation figures for the road-legal prototype, measured at Fiorano.</p>
+      </div>
+
+      <div class="spec-table">
+        <article class="spec reveal" data-tilt>
+          <span class="spec-idx mono">01 — Powertrain</span>
+          <p class="spec-num"><span class="counter" data-target="1200">0</span><small>cv</small></p>
+          <h3>Combined hybrid output</h3>
+          <p>3.0 L 120° V6 twin-turbo with front and rear MGU-K electric motors.</p>
+        </article>
+        <article class="spec reveal" data-tilt>
+          <span class="spec-idx mono">02 — Acceleration</span>
+          <p class="spec-num"><span class="counter" data-target="2.15" data-decimals="2">0</span><small>sec</small></p>
+          <h3>0–100 km/h launch</h3>
+          <p>All-wheel torque vectoring, F1-derived launch control, 8-speed dual-clutch.</p>
+        </article>
+        <article class="spec reveal" data-tilt>
+          <span class="spec-idx mono">03 — Aerodynamics</span>
+          <p class="spec-num"><span class="counter" data-target="1000">0</span><small>kg</small></p>
+          <h3>Peak downforce at 250 km/h</h3>
+          <p>Active underbody venturi tunnels with a hydraulic DRS wing and air-brake.</p>
+        </article>
+        <article class="spec reveal" data-tilt>
+          <span class="spec-idx mono">04 — Fiorano</span>
+          <p class="spec-num"><span class="counter" data-target="1.15" data-decimals="2">0</span><small>min</small></p>
+          <h3>Pista di Fiorano lap</h3>
+          <p>A new road-legal production benchmark on the historic test circuit.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         FOOTER
+         ========================================================= -->
+    <footer class="footer">
+      <div class="footer-cta reveal">
+        <p class="eyebrow"><span class="eyebrow-num">09</span> Private allocation · by invitation</p>
+        <h2 class="display display--xl">Step inside <em class="serif accent-text">Maranello</em></h2>
+        <div class="cta-row">
+          <button class="btn btn--solid" id="replay-experience" type="button" data-cursor="Replay">Replay the drive <span aria-hidden="true">↑</span></button>
+          <a href="#lab" class="btn btn--line" data-scroll-to="#lab" data-cursor="Lab">Back to the lab <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+      <div class="footer-bar mono">
+        <span>Ferrari Prototipo — scroll-driven 3D experience</span>
+        <span>Three.js · GSAP · Lenis</span>
+      </div>
+    </footer>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
+  <script type="module" src="./scripts/main.js"></script>
+</body>
+</html>
