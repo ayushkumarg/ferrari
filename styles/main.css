@@ -206,6 +206,9 @@ body.overlay-off #webgl-overlay { opacity: 0; }
 .sequence {
   position: absolute; inset: 0; width: 100%; height: 100%;
   display: block;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
   transition: filter 0.8s var(--ease);
 }
 body[data-livery="giallo"] .sequence { filter: hue-rotate(40deg) saturate(1.2); }
